@@ -1,0 +1,42 @@
+# ESP32-P4 host configuration for the ESP-Hosted Wi-Fi example.
+# Keys verified against a working esp_wifi_remote + esp_hosted v2 build.
+CONFIG_IDF_TARGET="esp32p4"
+
+# --- Wi-Fi Remote: route esp_wifi_* to the co-processor ----------------------
+CONFIG_ESP_WIFI_REMOTE_ENABLED=y
+CONFIG_ESP_WIFI_REMOTE_LIBRARY_HOSTED=y
+# Slave chip running the ESP-Hosted firmware.
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y
+
+# --- ESP-Hosted transport (P4 <-> C6) ----------------------------------------
+CONFIG_ESP_HOSTED_ENABLED=y
+CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y
+CONFIG_ESP_HOSTED_IDF_SLAVE_TARGET="esp32c6"
+# Not the official Function-EV board -> pins are set explicitly below.
+CONFIG_ESP_HOSTED_P4_DEV_BOARD_NONE=y
+CONFIG_ESP_HOSTED_SDIO_SLOT=1
+CONFIG_ESP_HOSTED_SDIO_4_BIT_BUS=y
+CONFIG_ESP_HOSTED_SDIO_CLOCK_FREQ_KHZ=40000
+CONFIG_ESP_HOSTED_SDIO_RESET_ACTIVE_HIGH=y
+
+# --- SDIO GPIO map (BOARD-SPECIFIC — verify against your wiring!) -------------
+# These values come from the esp32-doorbell board. Change them in menuconfig
+# (Component config -> ESP-Hosted -> SDIO Configuration) for your hardware.
+CONFIG_ESP_HOSTED_SDIO_PIN_CMD=27
+CONFIG_ESP_HOSTED_SDIO_PIN_CLK=28
+CONFIG_ESP_HOSTED_SDIO_PIN_D0=29
+CONFIG_ESP_HOSTED_SDIO_PRIV_PIN_D1_4BIT_BUS=30
+CONFIG_ESP_HOSTED_SDIO_PIN_D2=31
+CONFIG_ESP_HOSTED_SDIO_PIN_D3=32
+CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE=9
+
+# --- Board / memory ----------------------------------------------------------
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_SPEED_200M=y
+CONFIG_CACHE_L2_CACHE_256KB=y
+CONFIG_CACHE_L2_CACHE_LINE_128B=y
+
+# --- Misc --------------------------------------------------------------------
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

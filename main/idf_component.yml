@@ -1,0 +1,21 @@
+## IDF Component Manager manifest for the ESP32-P4 host firmware.
+##
+## esp_wifi_remote intercepts the standard esp_wifi_* API on the P4 (which has
+## no radio) and forwards every call to the C6 over the ESP-Hosted transport.
+## esp_hosted provides that transport (SDIO by default on the P4 + C6 boards).
+##
+## Both are only pulled in for the P4 target; on a chip with a native radio
+## (plain esp32, c6, ...) the rules below skip them so the app still builds.
+
+dependencies:
+  idf: ">=5.4"
+
+  espressif/esp_wifi_remote:
+    version: ">=0.10,<2.0"
+    rules:
+      - if: "target in [esp32p4, esp32h2]"
+
+  espressif/esp_hosted:
+    version: "~2"
+    rules:
+      - if: "target in [esp32p4, esp32h2]"
